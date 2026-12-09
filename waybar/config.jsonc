@@ -1,0 +1,143 @@
+{
+    "position": "top",
+    "margin-top": 5,
+    "modules-left": ["clock", "tray"],
+    "modules-center": ["hyprland/workspaces"],
+    "modules-right": [
+        "pulseaudio",
+        "network",
+        "battery",
+		"backlight",
+		"custom/notification"
+    ],
+
+    "clock": {
+	"interval": 60,
+	"format": "{:%I:%M %p}",
+	"max-length": 25,
+	"tooltip": true
+    },
+
+	"hyprland/workspaces": {
+		"format": "{icon}",
+		"on-click": "active",
+		"format-icons": {
+			"1": "",
+			"2": "",
+      		"3": "",
+	      	"4": "󰎚",
+    	  	"5": "",
+    	  	"urgent": ""
+			},
+		"sort-by-number": true,
+		"persistent-workspaces": {
+			"*": 5,
+		}
+	},
+
+	"tray": {
+		"icon-size": 21,
+		"spacing": 10,
+		"icons": {
+			"blueman": "bluetooth",
+			"spotify": false,
+			"dropbox-client-*": "dropbox"
+			},
+		"orders": {
+			"wechat": 99
+			},
+		"tooltip": false
+	},
+
+	"pulseaudio": {
+		"format": "{icon}  {volume}%",
+		"format-bluetooth": "{volume}% {icon}󰂯 {format_source}",
+		"format-bluetooth-muted": "󰝟 {icon}󰂯 {format_source}",
+		"format-muted": "󰝟 {format_source}",
+		"format-source": "{volume}% 󰍬",
+		"format-source-muted": "󰍭",
+		"format-icons": {
+		"headphone": "󰋋",
+		"hands-free": "󰋎",
+		"headset": "󰋎",
+		"phone": "󰏲",
+		"portable": "󰏲",
+		"car": "󰄋",
+		"default": ["󰕿", "󰖀", "󰕾"]
+		},
+		"on-click": "pkill pwvucontrol || pwvucontrol",
+		"on-right-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  	},
+
+	"backlight": {
+    	"format": "{icon} {percent}%",
+    	"format-icons": [
+			"",
+    	 	"",
+    	  	"",
+    	  	"",
+      		"",
+      		"",
+      		"",
+      		"",
+      		"",
+      		"",
+      		"",
+      		"",
+      		"",
+      		"",
+      		""
+    	],
+		"scroll-step": 1,
+    	"tooltip": false
+	},
+
+	"custom/notification": {
+    "tooltip": true,
+    "format": "<span size='16pt'>{icon}</span>",
+    "format-icons": {
+      "notification": "󱅫",
+      "none": "󰂜",
+      "dnd-notification": "󰂠",
+      "dnd-none": "󰪓",
+      "inhibited-notification": "󰂛",
+      "inhibited-none": "󰪑",
+      "dnd-inhibited-notification": "󰂛",
+      "dnd-inhibited-none": "󰪑"
+		},
+		"return-type": "json",
+    	"exec-if": "which swaync-client",
+    	"exec": "swaync-client -swb",
+    	"on-click": "swaync-client -t -sw",
+    	"on-click-right": "swaync-client -d -sw",
+    	"escape": true
+	},
+
+	"network": {
+		"interface": "wlp0s20f3",
+		"format": "{ifname}",
+		"format-wifi": "  {signalStrength}% ",
+		"format-ethernet": "  {ifname}",
+		"format-disconnected": "Disconnected ⚠",
+		"tooltip-format": "{ifname} via {gwaddri}",
+		"tooltip-format-wifi": "{ifname} @ {essid}\nIP: {ipaddr}\nStrength: {signalStrength}%\nFreq: {frequency}MHz\nUp: {bandwidthUpBits} Down: {bandwidthDownBits}",
+		"tooltip-format-ethernet": "IP: {ipaddr}\nup: {bandwidthUpBits} down: {bandwidthDownBits}",
+		"tooltip-format-disconnected": "Disconnected",
+		"max-length": 50,
+		"on-click": "pkill -c nmtui || kitty -e nmtui"
+	},
+
+	"battery": {
+		"interval": 1,
+		"states": {
+		"warning": 30,
+		"critical": 15
+		},
+		"format": "{icon} {capacity}%",
+		"format-charging": " {capacity}%",
+		"format-plugged": " {capacity}%",
+		"format-alt": "{icon}  {time}",
+		// "format-good": "", // An empty format will hide the module
+		"format-icons": [" ", " ", " ", " ", " "]
+  	}
+}

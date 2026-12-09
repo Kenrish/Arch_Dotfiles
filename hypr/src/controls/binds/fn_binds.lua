@@ -1,0 +1,1 @@
+--Set you Function binds yoursels according to your keyboard

@@ -24,9 +24,9 @@ fi
 # CMDs (add your apps here)
 term_cmd='kitty'
 file_cmd='dolphin'
-text_cmd='geany'
-web_cmd='firefox'
-music_cmd='alacritty -e ncmpcpp'
+text_cmd='obsidian'
+web_cmd='chromium'
+music_cmd='spotify'
 setting_cmd='xfce4-settings-manager'
 
 # Options

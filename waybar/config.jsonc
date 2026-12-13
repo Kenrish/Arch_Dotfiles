@@ -65,8 +65,8 @@
 		"car": "󰄋",
 		"default": ["󰕿", "󰖀", "󰕾"]
 		},
-		"on-click": "pkill pwvucontrol || pwvucontrol",
-		"on-right-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+		"on-click": "pkill pavucontrol || pavucontrol",
+		"on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
   	},
 
 	"backlight": {
@@ -114,17 +114,19 @@
 	},
 
 	"network": {
-		"interface": "wlp0s20f3",
+		"interface": "wl*",
 		"format": "{ifname}",
 		"format-wifi": "  {signalStrength}% ",
 		"format-ethernet": "  {ifname}",
-		"format-disconnected": "Disconnected ⚠",
-		"tooltip-format": "{ifname} via {gwaddri}",
+		"format-disconnected": "⚠ Disconnected",
+        "format-disabled": "Wi-Fi off",
+		"tooltip-format": "{ifname} via {gwaddr}",
 		"tooltip-format-wifi": "{ifname} @ {essid}\nIP: {ipaddr}\nStrength: {signalStrength}%\nFreq: {frequency}MHz\nUp: {bandwidthUpBits} Down: {bandwidthDownBits}",
 		"tooltip-format-ethernet": "IP: {ipaddr}\nup: {bandwidthUpBits} down: {bandwidthDownBits}",
 		"tooltip-format-disconnected": "Disconnected",
 		"max-length": 50,
-		"on-click": "pkill -c nmtui || kitty -e nmtui"
+		"on-click": "pkill -c nmtui || kitty -e nmtui",
+        "on-click-right": "rfkill toggle wifi"
 	},
 
 	"battery": {

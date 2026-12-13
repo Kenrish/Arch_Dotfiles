@@ -4,7 +4,7 @@ local mainMod = "SUPER"
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("pkill -x rofi || ~/.config/rofi/launchers/type-7/launcher.sh"))
 
 --PowerOptions
-hl.bind("XF86PowerOff", hl.dsp.exec_cmd("pkill -x rofi || ~/.config/rofi/powermenu/type-5/powermenu.sh"), { locked = true })
+hl.bind(mainMod .. " + escape", hl.dsp.exec_cmd("pkill -x rofi || ~/.config/rofi/powermenu/type-5/powermenu.sh"), { locked = true })
 
 --Applets
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("pkill -x rofi || ~/.config/rofi/applets/bin/apps.sh"))

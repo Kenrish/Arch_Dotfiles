@@ -1,6 +1,7 @@
 {
     "position": "top",
     "margin-top": 5,
+    "margin-bottom": 5,
     "modules-left": ["clock", "tray"],
     "modules-center": ["hyprland/workspaces"],
     "modules-right": [
@@ -36,7 +37,7 @@
 	},
 
 	"tray": {
-		"icon-size": 21,
+		"icon-size": 25,
 		"spacing": 10,
 		"icons": {
 			"blueman": "bluetooth",
@@ -50,7 +51,7 @@
 	},
 
 	"pulseaudio": {
-		"format": "{icon}  {volume}%",
+		"format": "{icon} {volume}%",
 		"format-bluetooth": "{volume}% {icon}󰂯 {format_source}",
 		"format-bluetooth-muted": "󰝟 {icon}󰂯 {format_source}",
 		"format-muted": "󰝟 {format_source}",
@@ -116,8 +117,8 @@
 	"network": {
 		"interface": "wl*",
 		"format": "{ifname}",
-		"format-wifi": "  {signalStrength}% ",
-		"format-ethernet": "  {ifname}",
+		"format-wifi": " {signalStrength}%",
+		"format-ethernet": " {ifname}",
 		"format-disconnected": "⚠ Disconnected",
         "format-disabled": "Wi-Fi off",
 		"tooltip-format": "{ifname} via {gwaddr}",
@@ -136,9 +137,9 @@
 		"critical": 15
 		},
 		"format": "{icon} {capacity}%",
-		"format-charging": " {capacity}%",
+		"format-charging": " {capacity}%",    //  "This was originally included"
 		"format-plugged": " {capacity}%",
-		"format-alt": "{icon}  {time}",
+		"format-alt": "{icon} : {time}",
 		// "format-good": "", // An empty format will hide the module
 		"format-icons": [" ", " ", " ", " ", " "]
   	}

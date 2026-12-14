@@ -11,7 +11,7 @@
 
 hl.monitor({
     output = "",
-    mode = "1920x1080",
+    mode = "2560x1600@240",
     position = "auto",
-    scale = "1.6",
+    scale = "1.33",
 })

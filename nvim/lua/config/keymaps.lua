@@ -43,8 +43,13 @@ map('n', '<leader>crp', ':CRProjects<CR>', { desc = 'Edit projects config' })
 
 -- Homepage
 map('n', '<leader>h', '<cmd>Alpha<CR>', { desc = 'Home (dashboard)' })
-
+--
+-- -- betterTerm.nvim
+-- map({ 'n', 't' }, '<C-;>', function() require('betterTerm').open() end, { desc = 'Toggle terminal' })
+-- map('n', '<leader>tt', function() require('betterTerm').select() end, { desc = 'Select terminal' })
+-- map('t', '<Esc><Esc>', [[<C-\><C-n>]], { desc = 'Exit terminal mode' })
+--
 -- betterTerm.nvim
-map({ 'n', 't' }, '<C-;>', function() require('betterTerm').open() end, { desc = 'Toggle terminal' })
-map('n', '<leader>tt', function() require('betterTerm').select() end, { desc = 'Select terminal' })
+map({ 'n', 't' }, '<leader>tt', function() require('betterTerm').open() end, { desc = 'Toggle terminal' })
+map('n', '<leader>to', function() require('betterTerm').select() end, { desc = 'Select terminal' })
 map('t', '<Esc><Esc>', [[<C-\><C-n>]], { desc = 'Exit terminal mode' })
